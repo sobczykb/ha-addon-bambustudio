@@ -1,0 +1,32 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Start Bambu Studio
+# ==============================================================================
+
+declare puid
+declare pgid
+declare timezone
+declare dark_mode
+
+puid=$(bashio::config 'puid')
+pgid=$(bashio::config 'pgid')
+timezone=$(bashio::config 'timezone')
+dark_mode=$(bashio::config 'dark_mode')
+
+bashio::log.info "Starting Bambu Studio..."
+bashio::log.info "PUID: ${puid} | PGID: ${pgid}"
+bashio::log.info "Timezone: ${timezone}"
+
+export PUID="${puid}"
+export PGID="${pgid}"
+export TZ="${timezone}"
+
+if bashio::var.true "${dark_mode}"; then
+    export DARK_MODE="true"
+    bashio::log.info "Dark mode: enabled"
+else
+    export DARK_MODE="false"
+fi
+
+exec /init

@@ -1,0 +1,13 @@
+configuration:
+  puid:
+    name: PUID
+    description: ID użytkownika systemu dla procesu kontenera.
+  pgid:
+    name: PGID
+    description: ID grupy systemu dla procesu kontenera.
+  timezone:
+    name: Strefa czasowa
+    description: Strefa czasowa serwera (np. Europe/Warsaw).
+  dark_mode:
+    name: Tryb ciemny
+    description: Włącza ciemny motyw interfejsu Bambu Studio.

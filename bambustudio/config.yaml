@@ -1,0 +1,50 @@
+name: "Bambu Studio"
+description: "Bambu Studio - zaawansowane oprogramowanie do slicowania wydruków 3D. Dostępne przez przeglądarkę."
+version: "1.10.1"
+slug: "bambustudio"
+init: false
+homeassistant_api: false
+hassio_api: false
+auth_api: false
+host_network: false
+privileged: []
+
+ports:
+  3000/tcp: 3000
+  3001/tcp: 3001
+
+ports_description:
+  3000/tcp: "Bambu Studio HTTP"
+  3001/tcp: "Bambu Studio HTTPS"
+
+ingress: true
+ingress_port: 3000
+ingress_stream: false
+panel_icon: "mdi:printer-3d"
+panel_title: "Bambu Studio"
+
+options:
+  puid: 1000
+  pgid: 1000
+  timezone: "Europe/Warsaw"
+  dark_mode: false
+
+schema:
+  puid: int
+  pgid: int
+  timezone: str
+  dark_mode: bool
+
+map:
+  - config:rw
+
+image: "lscr.io/linuxserver/bambustudio:latest"
+url: "https://github.com/linuxserver/docker-bambustudio"
+
+startup: "application"
+boot: "auto"
+
+arch:
+  - amd64
+  - aarch64
+

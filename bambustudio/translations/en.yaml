@@ -1,0 +1,13 @@
+configuration:
+  puid:
+    name: PUID
+    description: System user ID for the container process.
+  pgid:
+    name: PGID
+    description: System group ID for the container process.
+  timezone:
+    name: Timezone
+    description: Server timezone (e.g. Europe/Warsaw).
+  dark_mode:
+    name: Dark Mode
+    description: Enables dark theme in the Bambu Studio interface.
